@@ -134,6 +134,10 @@ class HiGHS_CMD(LpSolver_CMD):
             file_options.append(f"mip_rel_gap={self.optionsDict['gapRel']}")
         if "gapAbs" in self.optionsDict:
             file_options.append(f"mip_abs_gap={self.optionsDict['gapAbs']}")
+        if not self.mip:
+            # since HiGHS 1.12, --solver=simplex alone no longer relaxes a MIP
+            # (requires HiGHS >= 1.7)
+            file_options.append("solve_relaxation=true")
         if "logPath" in self.optionsDict:
             highs_log_file = self.optionsDict["logPath"]
         else:
