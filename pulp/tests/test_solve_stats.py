@@ -234,19 +234,32 @@ class BuildStatsTest(unittest.TestCase):
         "best_bound": 11.0,
     }
 
-    def _problem(self):
+    def _problem(self, cat=const.LpInteger):
+        # a MIP, as the stub log above is one
         prob = LpProblem(self._testMethodName, const.LpMinimize)
-        x = prob.add_variable("x", 0, 10)
+        x = prob.add_variable("x", 0, 10, cat=cat)
         prob += x >= 1, "c1"
         prob += x
         return prob
 
-    def _solve(self, solver, log=None):
+    def _solve(self, solver, log=None, prob=None):
+        prob = self._problem() if prob is None else prob
         with mock.patch("pulp.core.lp_stats.parse_logs", return_value=log):
-            return self._problem().solve(solver)
+            return prob.solve(solver)
+
+    def test_an_lp_takes_no_bound_from_the_log(self):
+        stats = self._solve(
+            _StubSolver(LpSolveStatus.Optimal, True),
+            self._LOG,
+            prob=self._problem(const.LpContinuous),
+        )
+        self.assertIsNone(stats.best_bound)
 
     def test_records_the_solver_outcome(self):
-        stats = self._solve(_StubSolver(LpSolveStatus.TimeLimit, True, best_bound=4.0))
+        stats = self._solve(
+            _StubSolver(LpSolveStatus.TimeLimit, True, best_bound=4.0),
+            prob=self._problem(const.LpContinuous),
+        )
         self.assertIs(stats.status, LpSolveStatus.TimeLimit)
         self.assertIs(stats.has_solution, True)
         self.assertEqual(stats.best_bound, 4.0)
@@ -387,7 +400,7 @@ class FlipStatsSenseTest(unittest.TestCase):
                     "Node": 3,
                     "NodesLeft": 2,
                     "BestInteger": -17.0,
-                    "CutsBestBound": -18.5,
+                    "BestBound": -18.5,
                 },
                 "cut_info": {
                     "time": 0.1,
@@ -397,10 +410,10 @@ class FlipStatsSenseTest(unittest.TestCase):
                 },
                 "progress": [
                     MIPProgressRow(
-                        Node=0, NodesLeft=1, BestInteger=1e50, CutsBestBound=-18.5
+                        Node=0, NodesLeft=1, BestInteger=1e50, BestBound=-18.5
                     ),
                     MIPProgressRow(
-                        Node=3, NodesLeft=2, BestInteger=-17.0, CutsBestBound=-18.5
+                        Node=3, NodesLeft=2, BestInteger=-17.0, BestBound=-18.5
                     ),
                 ],
             },
@@ -432,7 +445,7 @@ class FlipStatsSenseTest(unittest.TestCase):
         stats = self.solver.flipStatsSense(self._stats())
         self.assertEqual(
             stats.first_solution,
-            {"Node": 3, "NodesLeft": 2, "BestInteger": 17.0, "CutsBestBound": 18.5},
+            {"Node": 3, "NodesLeft": 2, "BestInteger": 17.0, "BestBound": 18.5},
         )
         self.assertEqual(
             stats.cut_info,
@@ -451,9 +464,9 @@ class FlipStatsSenseTest(unittest.TestCase):
         progress = stats.logs["progress"]
         # CBC's magic number for "no incumbent found yet" is left alone
         self.assertEqual(progress[0].BestInteger, 1e50)
-        self.assertEqual(progress[0].CutsBestBound, 18.5)
+        self.assertEqual(progress[0].BestBound, 18.5)
         self.assertEqual(progress[1].BestInteger, 17.0)
-        self.assertEqual(progress[1].CutsBestBound, 18.5)
+        self.assertEqual(progress[1].BestBound, 18.5)
         # Node/NodesLeft, not objective values, are untouched
         self.assertEqual(progress[1].Node, 3)
         self.assertEqual(progress[1].NodesLeft, 2)

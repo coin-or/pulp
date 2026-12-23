@@ -472,6 +472,26 @@ class BaseSolverTest:
             # None (no value) rounds to 0, which fails too
             self.assertEqual([round(v.value() or 0) for v in (x, y)], [2, 3])
 
+        def test_api_steps_need_a_built_model(self):
+            """An API solver's steps fail clearly before buildSolverModel."""
+            if not isinstance(self.solver, solvers.LpSolver_API):
+                self.skipTest("not an API solver")
+            prob = LpProblem(self._testMethodName, const.LpMaximize)
+            x = prob.add_variable("x", 0, 4, cat=const.LpInteger)
+            prob += x, "obj"
+            steps = [self.solver.callSolver, self.solver.findSolutionValues]
+            if (
+                type(self.solver).configureSolver
+                is not solvers.LpSolver_API.configureSolver
+            ):
+                steps.append(self.solver.configureSolver)
+            for step in steps:
+                with self.subTest(step=step.__name__):
+                    with self.assertRaisesRegex(
+                        solvers.PulpSolverError, "buildSolverModel"
+                    ):
+                        step(prob)
+
         def test_continuous_max(self):
             prob = LpProblem(self._testMethodName, const.LpMaximize)
             x = prob.add_variable("x", 0, 4)

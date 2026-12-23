@@ -4,7 +4,13 @@ import math
 from typing import TYPE_CHECKING, Any
 
 from .. import constants
-from .core import LpSolver_API, PulpSolverError, import_optional, requires
+from .core import (
+    LpSolver_API,
+    PulpSolverError,
+    import_optional,
+    requires,
+    requires_solver_model,
+)
 
 if TYPE_CHECKING:
     from .. import _rustcore
@@ -168,6 +174,7 @@ class CLARABEL(LpSolver_API):
         )
 
     @requires("clarabel")
+    @requires_solver_model
     def callSolver(
         self,
         lp: LpProblem,
@@ -187,6 +194,7 @@ class CLARABEL(LpSolver_API):
             model.set_termination_callback(callback)
         return model.solve()
 
+    @requires_solver_model
     def findSolutionValues(
         self, lp: LpProblem, result: Any = None
     ) -> tuple[constants.LpSolveStatus, bool]:

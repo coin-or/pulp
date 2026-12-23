@@ -41,6 +41,7 @@ from .core import (
     clocks,
     import_optional,
     requires,
+    requires_solver_model,
     subprocess,
 )
 
@@ -426,6 +427,7 @@ class XPRESS_PY(LpSolver_API):
         """True if the solver is available"""
         return xpress_mod is not None
 
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Run the low-level XPRESS solve (used from :meth:`actualSolve`).
 
@@ -468,6 +470,7 @@ class XPRESS_PY(LpSolver_API):
         ) as err:
             raise PulpSolverError(str(err))
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         try:
             model = lp.solverModel
@@ -594,6 +597,7 @@ class XPRESS_PY(LpSolver_API):
         return True
 
     @requires("xpress")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`), keeping the basis.
@@ -779,6 +783,7 @@ class XPRESS_PY(LpSolver_API):
             raise PulpSolverError(str(err))
         self._start_tracking(lp)
 
+    @requires_solver_model
     def configureSolver(self, lp: LpProblem) -> None:
         """Apply the controls of this solver to ``lp.solverModel``, again on
         every resolve so that controls changed in between take effect."""
@@ -822,8 +827,7 @@ class XPRESS_PY(LpSolver_API):
 
     def _reset(self, lp):
         """Reset any XPRESS specific information in lp."""
-        if hasattr(lp, "solverModel"):
-            delattr(lp, "solverModel")
+        lp.solverModel = None
 
     def _extract(self, lp):
         """Extract a given model to an XPRESS Python API instance.
@@ -964,6 +968,7 @@ class XPRESS_PY(LpSolver_API):
             self._reset(lp)
             raise PulpSolverError(str(err))
 
+    @requires_solver_model
     def getAttribute(self, lp, which):
         """Get an arbitrary attribute for the model that was previously
         solved using actualSolve()."""

@@ -2,6 +2,13 @@
 #       Copyright S.A.Mitchell (s.mitchell@auckland.ac.nz), 2007-
 #       Copyright F.Peschiera (pchtsp@gmail.com), 2019-
 # See the LICENSE file for copyright information.
+4.4.0 2026-12-23
+    ``LpSolveStats`` reads the logs of HiGHS, HiGHS_CMD, SCIP_CMD and SCIP_PY (orloge 1.1.3)
+    orloge >= 1.1.3: progress rows and ``first_solution`` use ``BestBound`` instead of
+        ``CutsBestBound``
+    ``LpSolveStats.best_bound`` is no longer taken from the log of an LP
+    python API solvers raise a clear ``PulpSolverError`` when ``callSolver``,
+        ``findSolutionValues``, etc. are called before ``buildSolverModel``
 4.3.0 2026-11-12
     ``LpProblem.resolve`` updates the solver's model in place (HiGHS, GUROBI, CPLEX_PY,
         XPRESS_PY, COPT, CYLP, PYGLPK)

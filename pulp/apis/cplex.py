@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import math
 import os
 import warnings
@@ -15,6 +16,7 @@ from .core import (
     import_optional,
     log,
     requires,
+    requires_solver_model,
     subprocess,
 )
 
@@ -300,9 +302,13 @@ def check_solverModel(func):
     :raises PulpSolverError: If the ``solverModel`` attribute is not initialized
     """
 
+    @functools.wraps(func)
     def wrapper(self, *args, **kwargs):
         if self.solverModel is None:
-            raise PulpSolverError("solverModel not initialized")
+            raise PulpSolverError(
+                f"{self.name}: the solver model is not built; call "
+                f"{self.name}.buildSolverModel(lp) first"
+            )
         return func(self, *args, **kwargs)
 
     return wrapper
@@ -467,6 +473,7 @@ class CPLEX_PY(LpSolver_API):
                 )
         self._start_tracking(lp)
 
+    @requires_solver_model
     def configureSolver(self, lp: LpProblem) -> None:
         """Apply the logging, gap, time limit, threads and solver parameters to
         ``lp.solverModel``, again on every resolve so that options changed in
@@ -493,6 +500,7 @@ class CPLEX_PY(LpSolver_API):
             self.set_param(param, value)
 
     @requires("cplex")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`), keeping the basis.
@@ -637,6 +645,7 @@ class CPLEX_PY(LpSolver_API):
         """
         return self.solverModel.parameters.get_changed()
 
+    @check_solverModel
     def setlogfile(self, fileobj):
         """
         sets the logfile for cplex output
@@ -646,24 +655,28 @@ class CPLEX_PY(LpSolver_API):
         self.solverModel.set_warning_stream(fileobj)
         self.solverModel.set_results_stream(fileobj)
 
+    @check_solverModel
     def setThreads(self, threads=None):
         """
         Change cplex thread count used (None is default which uses all available resources)
         """
         self.solverModel.parameters.threads.set(threads or 0)
 
+    @check_solverModel
     def changeEpgap(self, epgap=10**-4):
         """
         Change cplex solver integer bound gap tolerence
         """
         self.solverModel.parameters.mip.tolerances.mipgap.set(epgap)
 
+    @check_solverModel
     def setTimeLimit(self, timeLimit=0.0):
         """
         Make cplex limit the time it takes --added CBM 8/28/09
         """
         self.solverModel.parameters.timelimit.set(timeLimit)
 
+    @requires_solver_model
     def callSolver(
         self,
         lp: LpProblem,
@@ -685,7 +698,7 @@ class CPLEX_PY(LpSolver_API):
                 self.solverModel.register_callback(call)
         self.solverModel.solve()
 
-    @check_solverModel
+    @requires_solver_model
     def findSolutionValues(
         self, lp: LpProblem, result: Any = None
     ) -> tuple[constants.LpSolveStatus, bool]:

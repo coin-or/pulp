@@ -18,6 +18,8 @@ from orloge.constants import (
 from orloge.cplex import CPLEXProgressRow
 from orloge.cpsat import CPSATProgressRow
 from orloge.gurobi import GUROBIProgressRow
+from orloge.highs import HIGHSProgressRow
+from orloge.scip import SCIPProgressRow
 
 import pulp.apis as solvers
 from pulp import LpProblem
@@ -70,6 +72,12 @@ class _SolverLogsTests(unittest.TestCase):
             self.assertIsNotNone(stats.solver_status)
         else:
             self.assertIsNone(stats.solver_status)
+
+    def test_the_version_is_known_on_a_later_solve(self):
+        # some libraries (highspy) log their version banner once per process only
+        self._problem().solve(self._solver())
+        stats = self._problem().solve(self._solver())
+        self.assertIsNotNone(stats.solver_version)
 
     def test_the_log_agrees_with_the_solver(self):
         stats = self._problem().solve(self._solver())
@@ -157,6 +165,30 @@ class CPSATLogsTest(_SolverLogsTests):
     solver_class = solvers.CPSAT
     dialect = "CPSAT"
     row_class = CPSATProgressRow
+
+
+class HiGHSLogsTest(_SolverLogsTests):
+    solver_class = solvers.HiGHS
+    dialect = "HIGHS"
+    row_class = HIGHSProgressRow
+
+
+class HiGHSCmdLogsTest(_SolverLogsTests):
+    solver_class = solvers.HiGHS_CMD
+    dialect = "HIGHS"
+    row_class = HIGHSProgressRow
+
+
+class SCIPCmdLogsTest(_SolverLogsTests):
+    solver_class = solvers.SCIP_CMD
+    dialect = "SCIP"
+    row_class = SCIPProgressRow
+
+
+class SCIPPyLogsTest(_SolverLogsTests):
+    solver_class = solvers.SCIP_PY
+    dialect = "SCIP"
+    row_class = SCIPProgressRow
 
 
 if __name__ == "__main__":

@@ -42,6 +42,7 @@ from .core import (
     log,
     operating_system,
     requires,
+    requires_solver_model,
     subprocess,
 )
 
@@ -278,6 +279,7 @@ class PYGLPK(LpSolver_API):
         if not self.msg and swiglpk_mod is not None:
             swiglpk_mod.glp_term_out(swiglpk_mod.GLP_OFF)
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         prob = lp.solverModel
         is_mip = self.mip and self.hasMIPConstraints(lp.solverModel)
@@ -322,6 +324,7 @@ class PYGLPK(LpSolver_API):
             or swiglpk_mod.glp_get_num_bin(solverModel) > 0
         )
 
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the problem with glpk
 
@@ -406,6 +409,7 @@ class PYGLPK(LpSolver_API):
         self._start_tracking(lp)
 
     @requires("swiglpk")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`), keeping the basis.

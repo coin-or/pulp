@@ -35,6 +35,7 @@ from .core import (
     PulpSolverError,
     import_optional,
     requires,
+    requires_solver_model,
 )
 
 mosek_mod = import_optional("mosek")
@@ -196,11 +197,13 @@ class MOSEK(LpSolver_API):
             task.putobjsense(mosek_mod.objsense.minimize)
         self.configureSolver(lp)
 
+    @requires_solver_model
     def configureSolver(self, lp):
         """Pass the solver parameters to the Mosek task ``lp.solverModel``."""
         for msk_par in self.options:
             self.putparam(lp.solverModel, msk_par, self.options[msk_par])
 
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the Mosek task and returns its termination code."""
         task = lp.solverModel
@@ -213,6 +216,7 @@ class MOSEK(LpSolver_API):
             task.solutionsummary(mosek_mod.streamtype.msg)
         return trmcode
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         """
         Read the solution values and status from the Mosek task object. Note: Since the status

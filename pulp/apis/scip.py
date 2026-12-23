@@ -40,6 +40,7 @@ from .core import (
     clocks,
     import_optional,
     requires,
+    requires_solver_model,
     subprocess,
 )
 
@@ -602,6 +603,7 @@ class SCIP_PY(LpSolver_API):
         )
         self._want_duals = False
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         solutionStatus = lp.solverModel.getStatus()
         S = constants.LpSolveStatus
@@ -662,10 +664,18 @@ class SCIP_PY(LpSolver_API):
         # if pyscipopt can be installed (and therefore imported) it has access to scip
         return pyscipopt_mod is not None
 
+    @requires_solver_model
+    def solverVersion(self, lp):
+        # the version banner is printed by the scip shell, not written to the log
+        m = lp.solverModel
+        return f"{m.getMajorVersion()}.{m.getMinorVersion()}.{m.getTechVersion()}"
+
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the problem with scip"""
         lp.solverModel.optimize()
 
+    @requires_solver_model
     def configureSolver(self, lp):
         """Apply the solver options to ``lp.solverModel``"""
         if not self.msg:

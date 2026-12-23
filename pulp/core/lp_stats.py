@@ -29,6 +29,11 @@ LOG_DIALECTS: dict[str, str] = {
     "GUROBI": "GUROBI",
     "GUROBI_CMD": "GUROBI",
     "CPSAT": "CPSAT",
+    "HiGHS": "HIGHS",
+    "HiGHS_CMD": "HIGHS",
+    "SCIP_CMD": "SCIP",
+    "SCIP_PY": "SCIP",
+    # FSCIP_CMD is left out: FiberSCIP writes its own log, not SCIP's
 }
 
 # LpSolveStats properties backed by the orloge payload (see LpSolveStats._log_get)
@@ -233,7 +238,7 @@ class LpSolveStats:
     @property
     def first_solution(self) -> dict[str, Any] | None:
         """The first integer solution found: its ``BestInteger`` value, and the
-        ``Node``, ``NodesLeft`` and ``CutsBestBound`` at that point."""
+        ``Node``, ``NodesLeft`` and ``BestBound`` at that point."""
         return self._log_get("first_solution")
 
     @property

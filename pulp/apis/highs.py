@@ -17,6 +17,7 @@ from .core import (
     clocks,
     import_optional,
     requires,
+    requires_solver_model,
 )
 
 if TYPE_CHECKING:
@@ -334,12 +335,20 @@ class HiGHS(LpSolver_API):
     def available(self):
         return highspy_mod is not None and np is not None
 
+    @requires_solver_model
+    def solverVersion(self, lp):
+        # highspy logs its "Running HiGHS x.y.z" banner on the first solve of a
+        # process only
+        return lp.solverModel.version()
+
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         lp.solverModel.run()
 
     def canUpdate(self, lp):
         return True
 
+    @requires_solver_model
     def configureSolver(self, lp):
         """Apply the solver options to ``lp.solverModel``, again on every
         resolve so that options changed in between take effect."""
@@ -469,6 +478,7 @@ class HiGHS(LpSolver_API):
             lp.solverModel.setSolution(len(indices), indices, values)
 
     @requires("highspy", "numpy")
+    @requires_solver_model
     def applyChanges(self, lp, changes):
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`), keeping the basis.
@@ -607,6 +617,7 @@ class HiGHS(LpSolver_API):
                 np.array(model.objective_coefficients(cols), dtype=np.float64),
             )
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         status = lp.solverModel.getModelStatus()
         obj_value = lp.solverModel.getObjectiveValue()
@@ -668,6 +679,7 @@ class HiGHS(LpSolver_API):
         )
         return status_dict.get(status, S.Undefined), has_solution
 
+    @requires_solver_model
     def findBestBound(self, lp: LpProblem) -> float | None:
         """The best bound HiGHS proved on a MIP, in the problem's sense, or None."""
         if not (lp.isMIP() and self.mip):
