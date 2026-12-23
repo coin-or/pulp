@@ -3,6 +3,7 @@
 import contextlib
 import os
 import tempfile
+import unittest
 from typing import ClassVar
 
 import pulp.apis as solvers
@@ -11,6 +12,23 @@ from pulp.tests.solver_common import (
     BaseSolverTest,
     PulpTestConfig,
 )
+
+
+class RedirectCStdoutTest(unittest.TestCase):
+    """The redirection of the C standard output, used by CYLP with ``logPath``,
+    needs no CyLP and must work on every platform (Windows included)."""
+
+    def test_flush_c_stdout(self):
+        solvers.coin._flush_c_stdout()
+
+    def test_redirect_c_stdout(self):
+        with tempfile.TemporaryFile("w+") as file:
+            with solvers.coin._redirect_c_stdout(file):
+                os.write(1, b"to the file\n")
+            file.seek(0)
+            self.assertEqual(file.read().strip(), "to the file")
+        # standard output works again after the block
+        print("", end="", flush=True)
 
 
 class CYLPTest(BaseSolverTest.PuLPTest):

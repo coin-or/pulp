@@ -1150,8 +1150,14 @@ class CYLP(LpSolver_API):
 
 
 def _flush_c_stdout() -> None:
-    """Flush the C library's buffer of standard output, where Clp and Cbc print."""
-    ctypes.CDLL(None).fflush(None)
+    """Flush the C library's buffer of standard output, where Clp and Cbc print.
+
+    ``CDLL(None)`` is the process's own C library on Linux and macOS, but it
+    raises on Windows: there the C runtime is the Universal CRT (ucrtbase),
+    which Python and the MSVC builds of Clp and Cbc share.
+    """
+    libc = ctypes.cdll.ucrtbase if sys.platform == "win32" else ctypes.CDLL(None)
+    libc.fflush(None)
 
 
 @contextlib.contextmanager
