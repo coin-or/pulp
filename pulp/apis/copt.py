@@ -34,6 +34,7 @@ from .core import (
     ctypesArrayFill,
     import_optional,
     requires,
+    requires_solver_model,
     sparse,
 )
 
@@ -944,6 +945,7 @@ class COPT(LpSolver_API):
             model.setParam(key, value)
         return model
 
+    @requires_solver_model
     def configureSolver(self, lp: LpProblem) -> None:
         """Apply the time limit, gap and log file to ``lp.solverModel``, again
         on every resolve so that options changed in between take effect."""
@@ -957,6 +959,7 @@ class COPT(LpSolver_API):
         if logPath:
             model.setLogFile(logPath)
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         model = lp.solverModel
         solutionStatus = model.status
@@ -1010,6 +1013,7 @@ class COPT(LpSolver_API):
         """True if the solver is available"""
         return coptpy_mod is not None
 
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the problem with COPT, with the ``callback`` given to solve"""
         callback = kwargs.get("callback")
@@ -1078,6 +1082,7 @@ class COPT(LpSolver_API):
         return COPT.INTEGER if integer and self.mip else COPT.CONTINUOUS
 
     @requires("coptpy")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`), keeping the basis.

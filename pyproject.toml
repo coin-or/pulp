@@ -1,6 +1,6 @@
 [project]
 name = "PuLP"
-version = "4.3.1"
+version = "4.4.0"
 description = "PuLP is an LP modeler written in python. PuLP can generate MPS or LP files and call GLPK, COIN CLP/CBC, CPLEX, and GUROBI to solve linear problems."
 authors = [
     {name = 'J.S. Roy'},
@@ -10,7 +10,7 @@ authors = [
 maintainers= [{name= "Franco Peschiera", email= "pchtsp@gmail.com"}]
 dependencies = [
     # parses solver logs into the LpSolveStats returned by solve(stats=True)
-    "orloge>=1.0.0",
+    "orloge>=1.1.3",
 ]
 requires-python = ">=3.12"
 readme = "README.rst"

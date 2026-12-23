@@ -152,6 +152,11 @@ class CPLEX_PYTest(BaseSolverTest.PuLPTest):
         """The skip=False override must win over the default skip=True."""
         self.assertFalse(self._config("test_dual_variables_reduced_costs").skip)
 
+    def test_helpers_need_a_built_model(self):
+        solver = solvers.CPLEX_PY(msg=False)
+        with self.assertRaisesRegex(PulpSolverError, "buildSolverModel"):
+            solver.changeEpgap(0.01)
+
     def test_log_file_is_closed_after_solve(self):
         with tempfile.TemporaryDirectory() as tmp:
             log_path = os.path.join(tmp, "cplex.log")

@@ -40,6 +40,7 @@ from .core import (
     import_optional,
     log,
     requires,
+    requires_solver_model,
     subprocess,
 )
 
@@ -185,6 +186,7 @@ class GUROBI(LpSolver_API):
         if self.manage_env:
             self.env.dispose()
 
+    @requires_solver_model
     def findSolutionValues(self, lp: LpProblem, result: Any = None):
         model = lp.solverModel
         solutionStatus = model.Status
@@ -271,6 +273,7 @@ class GUROBI(LpSolver_API):
         except gurobipy_mod.GurobiError as e:
             raise e
 
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the problem with gurobi, with the ``callback`` given to solve"""
         lp.solverModel.optimize(callback=kwargs.get("callback"))
@@ -306,6 +309,7 @@ class GUROBI(LpSolver_API):
         if console:
             solverModel.setParam("LogToConsole", console)
 
+    @requires_solver_model
     def configureSolver(self, lp: LpProblem) -> None:
         """Apply msg, the time limit, gap tolerances and log file to the model."""
         solverModel = lp.solverModel
@@ -440,6 +444,7 @@ class GUROBI(LpSolver_API):
         return GRB.INTEGER if integer and self.mip else GRB.CONTINUOUS
 
     @requires("gurobipy")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`), keeping the basis.

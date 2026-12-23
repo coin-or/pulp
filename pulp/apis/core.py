@@ -163,6 +163,25 @@ def requires(*module_names: str) -> Callable[[Callable[..., Any]], Callable[...,
     return decorator
 
 
+def requires_solver_model(func: Callable[..., Any]) -> Callable[..., Any]:
+    """
+    Decorator for solver methods ``(self, lp, ...)`` that work on ``lp.solverModel``.
+
+    :raises PulpSolverError: if ``lp.solverModel`` has not been built yet
+    """
+
+    @functools.wraps(func)
+    def wrapper(self: LpSolver, lp: LpProblem, *args: Any, **kwargs: Any) -> Any:
+        if lp.solverModel is None:
+            raise PulpSolverError(
+                f"{self.name}: lp.solverModel is not built; call "
+                f"{self.name}.buildSolverModel(lp) first"
+            )
+        return func(self, lp, *args, **kwargs)
+
+    return wrapper
+
+
 class LpSolver:
     """A generic LP Solver"""
 
@@ -346,8 +365,12 @@ class LpSolver:
                 status = _stop_reason_from_log(logs.get("status"), status)
             if has_solution and objective is None:
                 objective = logs.get("best_solution")
-            if best_bound is None:
+            # an LP proves no bound apart from its objective; some logs (HiGHS)
+            # still report one
+            if best_bound is None and lp.isMIP():
                 best_bound = logs.get("best_bound")
+            if not logs.get("version"):
+                logs["version"] = self.solverVersion(lp)
         return LpSolveStats(
             solver=self.name,
             status=status,
@@ -362,6 +385,15 @@ class LpSolver:
             solver_options=self.toDict(),
             logs=logs,
         )
+
+    def solverVersion(self, lp: LpProblem) -> str | None:
+        """Version of the solver that just solved ``lp``, for :meth:`buildStats`
+        to use when the log does not state it; ``None`` if it can't be told.
+
+        :param lp: the problem that was solved, whose ``solverModel`` a solver
+            library can be asked
+        """
+        return None
 
     def flipStatsSense(self, stats: LpSolveStats) -> LpSolveStats:
         """Undo a solver-side objective negation in stats built by :meth:`buildStats`.
@@ -406,7 +438,7 @@ class LpSolver:
                     nested = dict(nested)
                     for subkey in (
                         "BestInteger",
-                        "CutsBestBound",
+                        "BestBound",
                         "best_bound",
                         "best_solution",
                     ):
@@ -419,7 +451,7 @@ class LpSolver:
                     dataclasses.replace(
                         row,
                         BestInteger=negate(getattr(row, "BestInteger", None)),
-                        CutsBestBound=negate(getattr(row, "CutsBestBound", None)),
+                        BestBound=negate(getattr(row, "BestBound", None)),
                     )
                     for row in progress
                 ]

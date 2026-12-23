@@ -17,6 +17,7 @@ from .core import (
     PulpSolverError,
     import_optional,
     requires,
+    requires_solver_model,
 )
 
 cuopt_mod = import_optional("cuopt")
@@ -77,6 +78,7 @@ class CUOPT(LpSolver_API):
         self.var_list = None
         self.solver_params = solverParams
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         """:param result: the solution that :meth:`callSolver` returned"""
         solution = result
@@ -131,6 +133,7 @@ class CUOPT(LpSolver_API):
         return cuopt_mod is not None and numpy_mod is not None
 
     @requires("cuopt", "numpy")
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the problem with CUOPT and returns its solution"""
         from cuopt.linear_programming import (  # type: ignore[import-not-found, import-untyped]

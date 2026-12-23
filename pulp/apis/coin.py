@@ -46,6 +46,7 @@ from .core import (
     log,
     operating_system,
     requires,
+    requires_solver_model,
     subprocess,
 )
 
@@ -760,6 +761,7 @@ class YAPOSIB(LpSolver_API):
         else:
             self.solverName = None
 
+    @requires_solver_model
     def findSolutionValues(self, lp, result=None):
         model = lp.solverModel
         solutionStatus = model.status
@@ -788,6 +790,7 @@ class YAPOSIB(LpSolver_API):
         """True if the solver is available"""
         return yaposib_mod is not None
 
+    @requires_solver_model
     def callSolver(self, lp, *, changes=None, **kwargs):
         """Solves the problem with yaposib"""
         savestdout = None
@@ -977,6 +980,7 @@ class CYLP(LpSolver_API):
         self._start_tracking(lp)
 
     @requires("cylp.cy", "numpy")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update the Clp model ``lp.solverModel`` with the edits made to ``lp``
         since it was last solved (``changes``, from :meth:`_take_changes`),
@@ -1027,6 +1031,7 @@ class CYLP(LpSolver_API):
         for j, cost in zip(cols, rmodel.objective_coefficients(cols)):
             model.setObjectiveCoefficient(j, cost)
 
+    @requires_solver_model
     def callSolver(
         self,
         lp: LpProblem,
@@ -1104,6 +1109,7 @@ class CYLP(LpSolver_API):
         with open(logPath, "w") as log_file, _redirect_c_stdout(log_file):
             yield
 
+    @requires_solver_model
     def findSolutionValues(
         self, lp: LpProblem, result: Any = None
     ) -> tuple[constants.LpSolveStatus, bool]:
@@ -1136,6 +1142,7 @@ class CYLP(LpSolver_API):
                 constr.slack = -constr.constant - float(activities[constr.id])
         return status, has_solution
 
+    @requires_solver_model
     def findBestBound(self, lp: LpProblem) -> float | None:
         """The best bound Cbc proved on a MIP with a solution, in the problem's
         sense, or None."""

@@ -387,8 +387,8 @@ name = "cylp"
 version = "0.94.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy" },
-    { name = "scipy" },
+    { name = "numpy", marker = "sys_platform != 'win32'" },
+    { name = "scipy", marker = "sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/35/cf/dc834dc2604feda478a30570fb8636b2af8360b34946e5aaae4c7bb7a12b/cylp-0.94.3.tar.gz", hash = "sha256:b9e54e7b560cf6203b932ac6eccade37b4d370e16f4a8277eaa535621e4f830f", size = 179845, upload-time = "2026-11-15T03:13:07.571Z" }
 wheels = [
@@ -1109,7 +1109,7 @@ requires-dist = [
     { name = "numpy", marker = "extra == 'clarabel'" },
     { name = "numpy", marker = "extra == 'highs'" },
     { name = "numpy", marker = "extra == 'open-py'" },
-    { name = "orloge", specifier = ">=1.0.0" },
+    { name = "orloge", specifier = ">=1.1.3" },
     { name = "ortools", marker = "python_full_version < '3.15' and extra == 'ortools'" },
     { name = "pyscipopt", marker = "extra == 'open-py'" },
     { name = "pyscipopt", marker = "extra == 'scip'" },

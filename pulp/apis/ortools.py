@@ -18,6 +18,7 @@ from .core import (
     import_optional,
     log,
     requires,
+    requires_solver_model,
 )
 
 if TYPE_CHECKING:
@@ -202,6 +203,7 @@ class CPSAT(LpSolver_API):
                 raise PulpSolverError("Detected an invalid constraint type")
 
     @requires("ortools.sat.python.cp_model")
+    @requires_solver_model
     def callSolver(
         self,
         lp: LpProblem,
@@ -245,6 +247,7 @@ class CPSAT(LpSolver_API):
         return solver, status
 
     @requires("ortools.sat.python.cp_model")
+    @requires_solver_model
     def findSolutionValues(
         self, lp: LpProblem, result: Any = None
     ) -> tuple[constants.LpSolveStatus, bool]:
@@ -490,6 +493,7 @@ class GLOP(LpSolver_API):
         self._start_tracking(lp)
 
     @requires("ortools.math_opt.python.mathopt")
+    @requires_solver_model
     def configureSolver(self, lp: LpProblem) -> None:
         """Set the ``SolveParameters`` of ``lp.solverModel`` from the options,
         again on every resolve so that options changed in between take effect."""
@@ -516,6 +520,7 @@ class GLOP(LpSolver_API):
         glop.params = params
 
     @requires("ortools.math_opt.python.mathopt")
+    @requires_solver_model
     def callSolver(
         self,
         lp: LpProblem,
@@ -567,6 +572,7 @@ class GLOP(LpSolver_API):
                 log_file.close()
 
     @requires("ortools.math_opt.python.mathopt")
+    @requires_solver_model
     def applyChanges(self, lp: LpProblem, changes: _rustcore.ModelChanges) -> None:
         """Update ``lp.solverModel`` with the edits made to ``lp`` since it was
         last solved (``changes``, from :meth:`_take_changes`). The incremental
@@ -643,6 +649,7 @@ class GLOP(LpSolver_API):
             model.objective.set_linear_coefficient(variable(j), cost)
 
     @requires("ortools.math_opt.python.mathopt")
+    @requires_solver_model
     def findSolutionValues(
         self, lp: LpProblem, result: Any = None
     ) -> tuple[constants.LpSolveStatus, bool]:

@@ -1,7 +1,8 @@
 import unittest
 
-from pulp import LpSolver, apis
+from pulp import LpProblem, LpSolver, apis
 from pulp.apis import addSolver, getSolver, listSolvers
+from pulp.apis.core import requires_solver_model
 
 
 class SolverAvailable(LpSolver):
@@ -58,3 +59,32 @@ class TestAddSolver(unittest.TestCase):
         self.assertIsNot(old, new)
 
         apis._all_solvers = _all_solvers
+
+
+class StubApiSolver(apis.LpSolver_API):
+    name = "STUB_API"
+
+    def available(self):
+        return True
+
+    def buildSolverModel(self, lp):
+        lp.solverModel = object()
+
+    @requires_solver_model
+    def callSolver(self, lp, *, changes=None, **kwargs):
+        return "called"
+
+
+class TestRequiresSolverModel(unittest.TestCase):
+    def test_fails_clearly_before_the_model_is_built(self):
+        prob = LpProblem("stub")
+        with self.assertRaisesRegex(
+            apis.PulpSolverError, r"STUB_API\.buildSolverModel\(lp\) first"
+        ):
+            StubApiSolver().callSolver(prob)
+
+    def test_runs_once_the_model_is_built(self):
+        prob = LpProblem("stub")
+        solver = StubApiSolver()
+        solver.buildSolverModel(prob)
+        self.assertEqual(solver.callSolver(prob), "called")
