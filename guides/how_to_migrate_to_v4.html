@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to migrate from PuLP 3.x to 4.0 &mdash; PuLP 4.3.1 documentation</title>
+  <title>How to migrate from PuLP 3.x to 4.0 &mdash; PuLP 4.4.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0503a316"></script>
+      <script src="../_static/documentation_options.js?v=2f20d6c1"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -568,8 +568,9 @@ use <code class="docutils literal notranslate"><span class="pre">has_solution</s
 <li><p><code class="docutils literal notranslate"><span class="pre">solver</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">cpu_time</span></code>, <code class="docutils literal notranslate"><span class="pre">objective</span></code>, <code class="docutils literal notranslate"><span class="pre">best_bound</span></code>, <code class="docutils literal notranslate"><span class="pre">gap_abs</span></code>,
 <code class="docutils literal notranslate"><span class="pre">gap_rel</span></code>, <code class="docutils literal notranslate"><span class="pre">num_variables</span></code>, <code class="docutils literal notranslate"><span class="pre">num_constraints</span></code>, <code class="docutils literal notranslate"><span class="pre">is_mip</span></code>,
 <code class="docutils literal notranslate"><span class="pre">solver_options</span></code>.</p></li>
-<li><p>For solvers whose log PuLP can read (<code class="docutils literal notranslate"><span class="pre">COIN_CMD</span></code>, <code class="docutils literal notranslate"><span class="pre">CPLEX_CMD</span></code>, <code class="docutils literal notranslate"><span class="pre">CPLEX_PY</span></code>,
-<code class="docutils literal notranslate"><span class="pre">GUROBI</span></code>, <code class="docutils literal notranslate"><span class="pre">GUROBI_CMD</span></code>, <code class="docutils literal notranslate"><span class="pre">CPSAT</span></code>): <code class="docutils literal notranslate"><span class="pre">solver_version</span></code>, <code class="docutils literal notranslate"><span class="pre">nodes</span></code>,
+<li><p>For solvers whose log PuLP can read (<code class="docutils literal notranslate"><span class="pre">COIN_CMD</span></code>, <code class="docutils literal notranslate"><span class="pre">CyLP</span></code>, <code class="docutils literal notranslate"><span class="pre">CPLEX_CMD</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CPLEX_PY</span></code>, <code class="docutils literal notranslate"><span class="pre">GUROBI</span></code>, <code class="docutils literal notranslate"><span class="pre">GUROBI_CMD</span></code>, <code class="docutils literal notranslate"><span class="pre">CPSAT</span></code>, <code class="docutils literal notranslate"><span class="pre">HiGHS</span></code>, <code class="docutils literal notranslate"><span class="pre">HiGHS_CMD</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SCIP_CMD</span></code>, <code class="docutils literal notranslate"><span class="pre">SCIP_PY</span></code>): <code class="docutils literal notranslate"><span class="pre">solver_version</span></code>, <code class="docutils literal notranslate"><span class="pre">nodes</span></code>,
 <code class="docutils literal notranslate"><span class="pre">root_time</span></code>, <code class="docutils literal notranslate"><span class="pre">presolve</span></code>, <code class="docutils literal notranslate"><span class="pre">matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_info</span></code>, <code class="docutils literal notranslate"><span class="pre">first_solution</span></code> and the
 full parsed log in <code class="docutils literal notranslate"><span class="pre">logs</span></code>. These are <code class="docutils literal notranslate"><span class="pre">None</span></code> for the other solvers.</p></li>
 </ul>

@@ -437,8 +437,9 @@ Besides ``status`` and ``has_solution``, the object has:
 * ``solver``, ``time``, ``cpu_time``, ``objective``, ``best_bound``, ``gap_abs``,
   ``gap_rel``, ``num_variables``, ``num_constraints``, ``is_mip``,
   ``solver_options``.
-* For solvers whose log PuLP can read (``COIN_CMD``, ``CPLEX_CMD``, ``CPLEX_PY``,
-  ``GUROBI``, ``GUROBI_CMD``, ``CPSAT``): ``solver_version``, ``nodes``,
+* For solvers whose log PuLP can read (``COIN_CMD``, ``CyLP``, ``CPLEX_CMD``,
+  ``CPLEX_PY``, ``GUROBI``, ``GUROBI_CMD``, ``CPSAT``, ``HiGHS``, ``HiGHS_CMD``,
+  ``SCIP_CMD``, ``SCIP_PY``): ``solver_version``, ``nodes``,
   ``root_time``, ``presolve``, ``matrix``, ``cut_info``, ``first_solution`` and the
   full parsed log in ``logs``. These are ``None`` for the other solvers.
 

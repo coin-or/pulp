@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pulp.apis Interface to Solvers &mdash; PuLP 4.3.1 documentation</title>
+  <title>pulp.apis Interface to Solvers &mdash; PuLP 4.4.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0503a316"></script>
+      <script src="../_static/documentation_options.js?v=2f20d6c1"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -256,6 +256,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.HiGHS.findSolutionValues"><code class="docutils literal notranslate"><span class="pre">HiGHS.findSolutionValues()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.HiGHS.hscb"><code class="docutils literal notranslate"><span class="pre">HiGHS.hscb</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.HiGHS.name"><code class="docutils literal notranslate"><span class="pre">HiGHS.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pulp.apis.HiGHS.solverVersion"><code class="docutils literal notranslate"><span class="pre">HiGHS.solverVersion()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#pulp.apis.HiGHS_CMD"><code class="docutils literal notranslate"><span class="pre">HiGHS_CMD</span></code></a><ul>
@@ -282,6 +283,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.resolve"><code class="docutils literal notranslate"><span class="pre">LpSolver.resolve()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.silent_remove"><code class="docutils literal notranslate"><span class="pre">LpSolver.silent_remove()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.solve"><code class="docutils literal notranslate"><span class="pre">LpSolver.solve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.solverVersion"><code class="docutils literal notranslate"><span class="pre">LpSolver.solverVersion()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.toDict"><code class="docutils literal notranslate"><span class="pre">LpSolver.toDict()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.toJson"><code class="docutils literal notranslate"><span class="pre">LpSolver.toJson()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.LpSolver.to_dict"><code class="docutils literal notranslate"><span class="pre">LpSolver.to_dict()</span></code></a></li>
@@ -381,6 +383,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.SCIP_PY.configureSolver"><code class="docutils literal notranslate"><span class="pre">SCIP_PY.configureSolver()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.SCIP_PY.findSolutionValues"><code class="docutils literal notranslate"><span class="pre">SCIP_PY.findSolutionValues()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pulp.apis.SCIP_PY.name"><code class="docutils literal notranslate"><span class="pre">SCIP_PY.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pulp.apis.SCIP_PY.solverVersion"><code class="docutils literal notranslate"><span class="pre">SCIP_PY.solverVersion()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#pulp.apis.XPRESS"><code class="docutils literal notranslate"><span class="pre">XPRESS</span></code></a><ul>
@@ -1112,7 +1115,7 @@ between take effect.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulp.apis.CPLEX_PY.findSolutionValues">
-<span class="sig-name descname"><span class="pre">findSolutionValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.findSolutionValues" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">findSolutionValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pulp.html#pulp.LpProblem" title="pulp.LpProblem"><span class="pre">LpProblem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="constants.html#pulp.constants.LpSolveStatus" title="pulp.constants.LpSolveStatus"><span class="pre">constants.LpSolveStatus</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pulp.apis.CPLEX_PY.findSolutionValues" title="Link to this definition"></a></dt>
 <dd><p>Write the solution back into <code class="docutils literal notranslate"><span class="pre">lp</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1126,13 +1129,15 @@ between take effect.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulp.apis.CPLEX_PY.get_all_params">
-<span class="sig-name descname"><span class="pre">get_all_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.get_all_params" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">get_all_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.get_all_params" title="Link to this definition"></a></dt>
+<dd><p>Returns all parameters from the solver model.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulp.apis.CPLEX_PY.get_changed_params">
-<span class="sig-name descname"><span class="pre">get_changed_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.get_changed_params" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">get_changed_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.get_changed_params" title="Link to this definition"></a></dt>
+<dd><p>Returns the parameters that have been changed in the solver model.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulp.apis.CPLEX_PY.get_param">
@@ -1155,8 +1160,11 @@ afterwards to keep <code class="docutils literal notranslate"><span class="pre">
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulp.apis.CPLEX_PY.search_param">
-<span class="sig-name descname"><span class="pre">search_param</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.search_param" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">search_param</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.CPLEX_PY.search_param" title="Link to this definition"></a></dt>
+<dd><p>Searches for a solver model parameter by its name and returns the corresponding attribute.</p>
+<p>The method takes a parameter name string, processes it to remove the “parameters.” prefix
+and splits it by periods to traverse the attribute hierarchy of the solver model’s parameters.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pulp.apis.CPLEX_PY.setThreads">
@@ -1952,6 +1960,19 @@ resolve so that options changed in between take effect.</p>
 <span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'HiGHS'</span></span><a class="headerlink" href="#pulp.apis.HiGHS.name" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pulp.apis.HiGHS.solverVersion">
+<span class="sig-name descname"><span class="pre">solverVersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.HiGHS.solverVersion" title="Link to this definition"></a></dt>
+<dd><p>Version of the solver that just solved <code class="docutils literal notranslate"><span class="pre">lp</span></code>, for <code class="xref py py-meth docutils literal notranslate"><span class="pre">buildStats()</span></code>
+to use when the log does not state it; <code class="docutils literal notranslate"><span class="pre">None</span></code> if it can’t be told.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lp</strong> – the problem that was solved, whose <code class="docutils literal notranslate"><span class="pre">solverModel</span></code> a solver
+library can be asked</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -2144,6 +2165,19 @@ it can (see <a class="reference internal" href="#pulp.apis.LpSolver.actualResolv
 <dt class="sig sig-object py" id="pulp.apis.LpSolver.solve">
 <span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pulp.html#pulp.LpProblem" title="pulp.LpProblem"><span class="pre">LpProblem</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">LpSolveStats</span></span></span><a class="headerlink" href="#pulp.apis.LpSolver.solve" title="Link to this definition"></a></dt>
 <dd><p>Solve the problem lp and describe how it went.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulp.apis.LpSolver.solverVersion">
+<span class="sig-name descname"><span class="pre">solverVersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pulp.html#pulp.LpProblem" title="pulp.LpProblem"><span class="pre">LpProblem</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#pulp.apis.LpSolver.solverVersion" title="Link to this definition"></a></dt>
+<dd><p>Version of the solver that just solved <code class="docutils literal notranslate"><span class="pre">lp</span></code>, for <a class="reference internal" href="#pulp.apis.LpSolver.buildStats" title="pulp.apis.LpSolver.buildStats"><code class="xref py py-meth docutils literal notranslate"><span class="pre">buildStats()</span></code></a>
+to use when the log does not state it; <code class="docutils literal notranslate"><span class="pre">None</span></code> if it can’t be told.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lp</strong> – the problem that was solved, whose <code class="docutils literal notranslate"><span class="pre">solverModel</span></code> a solver
+library can be asked</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -2829,6 +2863,19 @@ propagation so that dual values and reduced costs can be retrieved</p></li>
 <dt class="sig sig-object py" id="pulp.apis.SCIP_PY.name">
 <span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SCIP_PY'</span></span><a class="headerlink" href="#pulp.apis.SCIP_PY.name" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pulp.apis.SCIP_PY.solverVersion">
+<span class="sig-name descname"><span class="pre">solverVersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pulp.apis.SCIP_PY.solverVersion" title="Link to this definition"></a></dt>
+<dd><p>Version of the solver that just solved <code class="docutils literal notranslate"><span class="pre">lp</span></code>, for <code class="xref py py-meth docutils literal notranslate"><span class="pre">buildStats()</span></code>
+to use when the log does not state it; <code class="docutils literal notranslate"><span class="pre">None</span></code> if it can’t be told.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lp</strong> – the problem that was solved, whose <code class="docutils literal notranslate"><span class="pre">solverModel</span></code> a solver
+library can be asked</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
