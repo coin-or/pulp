@@ -430,23 +430,27 @@ class LpProblem:
                 "Duplicated names found in constraints:\n"
                 "to export the model, constraint names need to be unique"
             )
-        self.fixObjective()
-        assert self.objective is not None
-        variables = self.variables()
-        s1, s2 = self._sos_lists_for_mps_dataclass()
-        return mpslp.MPS(
-            objective=mpslp.MPSObjective(
-                name=self.objective.name, coefficients=self.objective.toDataclass()
-            ),
-            constraints=[v.toDataclass() for v in self.constraints()],
-            variables=[v.toDataclass() for v in variables],
-            parameters=mpslp.MPSParameters(
-                name=self.name,
-                sense=self.sense,
-            ),
-            sos1=s1,
-            sos2=s2,
-        )
+        wasNone, dummyVar = self.fixObjective()
+        try:
+            assert self.objective is not None
+            variables = self.variables()
+            s1, s2 = self._sos_lists_for_mps_dataclass()
+            return mpslp.MPS(
+                objective=mpslp.MPSObjective(
+                    name=self.objective.name,
+                    coefficients=self.objective.toDataclass(),
+                ),
+                constraints=[v.toDataclass() for v in self.constraints()],
+                variables=[v.toDataclass() for v in variables],
+                parameters=mpslp.MPSParameters(
+                    name=self.name,
+                    sense=self.sense,
+                ),
+                sos1=s1,
+                sos2=s2,
+            )
+        finally:
+            self.restoreObjective(wasNone, dummyVar)
 
     def toRustModel(self) -> _rustcore.Model:
         """

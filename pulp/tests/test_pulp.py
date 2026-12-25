@@ -1368,6 +1368,39 @@ class PuLPModelTest(unittest.TestCase):
         self.assertAlmostEqual(z.value() or 0.0, 6)
         self.assertAlmostEqual(w.value() or 0.0, 0)
 
+    def test_export_dict_keeps_objective(self):
+        # toDict/toJson add a dummy variable to an objective with no variables,
+        # like writeLP, writeMPS and solve do: they must take it out again too
+        def no_objective() -> LpProblem:
+            prob = LpProblem("test_export_dict_keeps_objective", const.LpMinimize)
+            x = prob.add_variable("x", 0, 4)
+            prob += x >= 1, "c1"
+            return prob
+
+        def constant_objective() -> LpProblem:
+            prob = no_objective()
+            prob += 5, "obj"
+            return prob
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            json_path = os.path.join(tmpdir, "problem.json")
+            exports = {
+                "toDict": lambda prob: prob.toDict(),
+                "toJson": lambda prob: prob.toJson(json_path),
+            }
+            for export_name, export in exports.items():
+                with self.subTest(export=export_name, objective="none"):
+                    prob = no_objective()
+                    export(prob)
+                    self.assertIsNone(prob.objective)
+                with self.subTest(export=export_name, objective="constant"):
+                    prob = constant_objective()
+                    export(prob)
+                    assert prob.objective is not None
+                    self.assertEqual(prob.objective.name, "obj")
+                    self.assertEqual(prob.objective.constant, 5)
+                    self.assertFalse(any(prob.objective.values()))
+
     def test_export_json_LP(self):
         name = self._testMethodName
         prob = LpProblem(name, const.LpMinimize)
